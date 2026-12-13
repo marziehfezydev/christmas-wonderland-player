@@ -1,0 +1,5 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html,body,#root{height:100%}
+body{margin:0;background:#071321;color:#F5F8FF;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+input[type=range]{accent-color:#E8B96C}
+.scroll-hide{scrollbar-width:none}.scroll-hide::-webkit-scrollbar{display:none}
