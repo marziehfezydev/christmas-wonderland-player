@@ -7,7 +7,7 @@ export default function LyricsPanel({P,onClose}:{P:Player;onClose:()=>void}){
   const [L,setL]=useState<Lyrics|null|'loading'>('loading'),box=useRef<HTMLDivElement>(null),t=P.track
   useEffect(()=>{if(!t)return;let live=true;setL('loading');getLyrics(t.artist,t.title,t.duration).then(r=>live&&setL(r));return()=>{live=false}},[t?.id])
   const lines=L&&L!=='loading'?L.synced:null
-  const active=lines?Math.max(0,lines.findLastIndex(l=>P.time>=l.t)):-1
+  const active=lines?Math.max(0,lines.reduce((a:number,l,i)=>P.time>=l.t?i:a,-1)):-1
   useEffect(()=>{box.current?.querySelector('[data-on="1"]')?.scrollIntoView({block:'center',behavior:'smooth'})},[active])
   return <motion.aside initial={{opacity:0,y:30}} animate={{opacity:1,y:0}} exit={{opacity:0,y:30}} className="fixed inset-x-3 top-24 bottom-32 z-20 mx-auto max-w-xl rounded-3xl bg-deep/55 p-6 backdrop-blur-md">
     <button onClick={onClose} aria-label="Close lyrics" className="absolute right-4 top-4 rounded-full p-2 hover:bg-white/10"><X size={18}/></button>
