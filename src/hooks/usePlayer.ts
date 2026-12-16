@@ -32,7 +32,11 @@ export function usePlayer(){
   useEffect(()=>{audio.volume=volume;audio.muted=muted;localStorage.setItem('cw:vol',JSON.stringify(volume))},[audio,volume,muted])
   useEffect(()=>{localStorage.setItem('cw:favs',JSON.stringify(favs))},[favs])
   useEffect(()=>{localStorage.setItem('cw:recent',JSON.stringify(recent))},[recent])
-  return {track,queue,idx,playing,time,dur,volume,muted,shuffle,repeat,favs,recent,playAt,
+  const jump=(i:number)=>playAt(queue,i)
+  const enqueue=(t:Track)=>setQueue(q=>q.some(x=>x.id===t.id)?q:[...q,t])
+  const removeFromQueue=(i:number)=>{if(i===idx)return;setQueue(q=>q.filter((_,k)=>k!==i));if(i<idx)setIdx(x=>x-1)}
+  const move=(i:number,d:number)=>{const j=i+d;if(j<0||j>=queue.length)return;setQueue(q=>{const a=[...q];[a[i],a[j]]=[a[j],a[i]];return a});if(idx===i)setIdx(j);else if(idx===j)setIdx(i)}
+  return {jump,enqueue,removeFromQueue,move,track,queue,idx,playing,time,dur,volume,muted,shuffle,repeat,favs,recent,playAt,
     toggle:()=>{audio.paused?audio.play().catch(()=>{}):audio.pause()},
     next:()=>step(1),prev:()=>step(-1),seek:(t:number)=>{audio.currentTime=t},
     setVolume,toggleMute:()=>setMuted(m=>!m),toggleShuffle:()=>setShuffle(s=>!s),
