@@ -1,4 +1,4 @@
-import type {ComponentType} from 'react'
+import type {LucideIcon} from 'lucide-react'
 import {Clock,Heart,Home,Library,Menu,Search,Star,X} from 'lucide-react'
 export type View='home'|'search'|'library'
 export type LibTab='playlists'|'favorites'|'recent'
@@ -14,7 +14,7 @@ export function BottomNav({view,go}:{view:View;go:Go}){
   </nav>
 }
 function Items({view,libTab,go}:Nav){
-  const row=(on:boolean,onClick:()=>void,I:ComponentType<{size?:number}>,l:string)=>
+  const row=(on:boolean,onClick:()=>void,I:LucideIcon,l:string)=>
     <button key={l} onClick={onClick} className={'flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left transition hover:bg-white/10 '+(on?'bg-gold/15 text-gold':'')}><I size={20}/>{l}</button>
   return <>
     {row(view==='home',()=>go('home'),Home,'Home')}
