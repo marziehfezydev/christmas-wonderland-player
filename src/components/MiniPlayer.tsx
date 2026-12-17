@@ -6,7 +6,7 @@ const s=(f:()=>void)=>(e:MouseEvent)=>{e.stopPropagation();f()}
 export default function MiniPlayer({P,onOpen}:{P:Player;onOpen:()=>void}){
   const t=P.track
   if(!t)return null
-  return <div role="button" tabIndex={0} aria-label="Open player" onClick={onOpen} onKeyDown={e=>e.key==='Enter'&&onOpen()} className="fixed inset-x-3 bottom-[72px] z-30 mx-auto max-w-3xl cursor-pointer overflow-hidden rounded-2xl bg-navy/45 shadow-2xl backdrop-blur-md">
+  return <div role="button" tabIndex={0} aria-label="Open player" onClick={onOpen} onKeyDown={e=>e.key==='Enter'&&onOpen()} className="fixed inset-x-3 bottom-[88px] lg:bottom-4 lg:left-64 z-30 mx-auto max-w-3xl cursor-pointer overflow-hidden rounded-2xl bg-navy/45 shadow-2xl backdrop-blur-md">
     <div className="flex items-center gap-3 p-2.5">
       <Cover t={t} className="h-11 w-11 shrink-0 rounded-lg"/>
       <div className="min-w-0 flex-1"><p className="truncate text-sm font-medium">{t.title}</p><p className="truncate text-xs text-moon/70">{t.artist}</p></div>
