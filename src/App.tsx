@@ -84,14 +84,15 @@ export default function App(){
   const nav={view,libTab,go}
   return <>
     <SantaScene playing={P.playing}/>
-    <div className={full?'invisible':''}></div>
-    <MenuButton onClick={()=>setMenu(true)}/><Sidebar {...nav}/><Drawer open={menu} onClose={()=>setMenu(false)} {...nav}/>
-    <main className="scroll-hide fixed inset-0 mx-auto max-w-5xl overflow-y-auto px-5 lg:left-60" style={{paddingTop:'max(30vh,190px)',paddingBottom:250,WebkitMaskImage:'linear-gradient(to bottom,transparent 40px,#000 110px)',maskImage:'linear-gradient(to bottom,transparent 40px,#000 110px)'}}>
-      {view==='home'&&<Home P={P} L={L} genre={genre} setGenre={setGenre} openList={id=>{go('library','playlists');setOpen(id)}} goGenre={g=>{setGenre(g);go('search')}}/>}
-      {view==='search'&&<SearchView P={P} onAdd={setAddT} genre={genre} setGenre={setGenre}/>}
-      {view==='library'&&<Library P={P} L={L} open={open} setOpen={setOpen} onAdd={setAddT} tab={libTab} setTab={setLibTab}/>}
-    </main>
-    <MiniPlayer P={P} onOpen={()=>setFull(true)}/><BottomNav view={view} go={go}/>
+    <div className={full?'invisible':''}>
+      <MenuButton onClick={()=>setMenu(true)}/><Sidebar {...nav}/><Drawer open={menu} onClose={()=>setMenu(false)} {...nav}/>
+      <main className="scroll-hide fixed inset-0 mx-auto max-w-5xl overflow-y-auto px-5 lg:left-60" style={{paddingTop:'max(30vh,190px)',paddingBottom:250,WebkitMaskImage:'linear-gradient(to bottom,transparent 40px,#000 110px)',maskImage:'linear-gradient(to bottom,transparent 40px,#000 110px)'}}>
+        {view==='home'&&<Home P={P} L={L} genre={genre} setGenre={setGenre} openList={id=>{go('library','playlists');setOpen(id)}} goGenre={g=>{setGenre(g);go('search')}}/>}
+        {view==='search'&&<SearchView P={P} onAdd={setAddT} genre={genre} setGenre={setGenre}/>}
+        {view==='library'&&<Library P={P} L={L} open={open} setOpen={setOpen} onAdd={setAddT} tab={libTab} setTab={setLibTab}/>}
+      </main>
+      <MiniPlayer P={P} onOpen={()=>setFull(true)}/><BottomNav view={view} go={go}/>
+    </div>
     <AnimatePresence>{full&&P.track&&<NowPlaying P={P} onClose={()=>setFull(false)} onAdd={setAddT}/>}</AnimatePresence>
     {addT&&<AddModal t={addT} L={L} onClose={()=>setAddT(null)}/>}
   </>
