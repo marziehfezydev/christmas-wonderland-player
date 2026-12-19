@@ -26,13 +26,13 @@ function Items({view,libTab,go}:Nav){
   </>
 }
 export function Sidebar(p:Nav){
-  return <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col bg-navy/35 p-4 backdrop-blur-md lg:flex">
+  return <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col bg-navy/10 p-4 backdrop-blur-[2px] lg:flex">
     <p className="mb-4 flex items-center gap-2 px-3 font-display text-2xl text-warm"><Star size={18} fill="currentColor"/>Wonderland</p><Items {...p}/></aside>
 }
 export function Drawer({open,onClose,...p}:Nav&{open:boolean;onClose:()=>void}){
   return <>
     <div onClick={onClose} className={'fixed inset-0 z-40 bg-black/50 transition-opacity lg:hidden '+(open?'opacity-100':'pointer-events-none opacity-0')}/>
-    <aside aria-hidden={!open} className={'fixed inset-y-0 left-0 z-50 w-72 max-w-[82vw] bg-navy/80 p-4 pt-5 backdrop-blur-xl transition-transform duration-300 lg:hidden '+(open?'translate-x-0':'-translate-x-full')}>
+    <aside aria-hidden={!open} className={'fixed inset-y-0 left-0 z-50 w-72 max-w-[82vw] bg-navy/40 p-4 pt-5 backdrop-blur-md transition-transform duration-300 lg:hidden '+(open?'translate-x-0':'-translate-x-full')}>
       <div className="mb-4 flex items-center justify-between px-3"><p className="flex items-center gap-2 font-display text-2xl text-warm"><Star size={18} fill="currentColor"/>Wonderland</p><button onClick={onClose} aria-label="Close menu"><X size={20}/></button></div>
       <Items {...p}/></aside>
   </>

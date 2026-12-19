@@ -18,7 +18,7 @@ const B='grid h-11 w-11 place-items-center rounded-full transition hover:bg-whit
 export default function NowPlaying({P,onClose,onAdd}:{P:Player;onClose:()=>void;onAdd:(t:Track)=>void}){
   const [tab,setTab]=useState<'art'|'lyrics'|'queue'>('art'),t=P.track
   if(!t)return null
-  return <motion.div initial={{y:'100%'}} animate={{y:0}} exit={{y:'100%'}} transition={{type:'spring',damping:30,stiffness:260}} className="fixed inset-0 z-40 flex flex-col bg-navy/55 px-6 pb-6 pt-4 backdrop-blur-xl">
+  return <motion.div initial={{y:'100%'}} animate={{y:0}} exit={{y:'100%'}} transition={{type:'spring',damping:30,stiffness:260}} className="fixed inset-0 z-40 flex flex-col bg-navy/15 px-6 pb-6 pt-4 backdrop-blur-[2px] [text-shadow:0_1px_8px_rgba(0,0,0,.6)]">
     <div className="mx-auto flex w-full max-w-md items-center justify-between"><button onClick={onClose} aria-label="Close player" className={B}><ChevronDown size={24}/></button><p className="text-xs uppercase tracking-[0.25em] text-moon/70">Now playing</p><span className="w-11"/></div>
     <div className="mx-auto my-3 flex min-h-0 w-full max-w-md flex-1 flex-col">
       {tab==='art'&&<div className="grid flex-1 place-items-center"><Cover t={t} className={'aspect-square w-full max-w-[340px] rounded-3xl shadow-2xl transition-transform duration-700 '+(P.playing?'scale-100':'scale-90')}/></div>}
